@@ -10,9 +10,13 @@ Keep these files in the same project folder:
 
 ``` text
 pure-cleaning/
-├── index.html       # Public website and enquiry form
-├── admin.html       # Admin dashboard (login protected)
-├── server.js        # Node server: serves pages + admin login
+├── public/
+│   ├── index.html   # Public website and enquiry form
+│   └── admin.html   # Admin dashboard (login protected)
+├── lib/app.js       # Admin login API + page serving (shared)
+├── api/index.js     # Vercel serverless entry point
+├── server.js        # Local Node server (npm start)
+├── vercel.json      # Vercel configuration
 ├── .env             # Admin email/password (not committed)
 ├── .env.example     # Template for .env
 ├── package.json
@@ -156,7 +160,21 @@ website-wide visitor statistics.
 **Hiding the admin link or choosing an unusual page filename does not
 secure the dashboard.**
 
-## Deploy using GitHub Pages
+## Deploy on Vercel
+
+1.  Push this repository to GitHub.
+2.  In Vercel, choose **Add New → Project** and import the repository.
+3.  Set **Application Preset** to **Other**. Leave Root Directory as
+    `./` and leave the build settings empty (`vercel.json` sets the
+    output directory to `public`).
+4.  Under **Environment Variables** add `ADMIN_EMAIL` and
+    `ADMIN_PASSWORD`. Optionally add `SESSION_SECRET` (any long random
+    string). Do not add `PORT`.
+5.  Click **Deploy**. The admin dashboard is at `/admin`.
+
+Changing an environment variable needs a redeploy to take effect.
+
+## Deploy using GitHub Pages (no admin login)
 
 1.  Create a GitHub repository.
 2.  Upload `index.html`, `admin.html` and `README.md` to the repository
