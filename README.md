@@ -11,7 +11,11 @@ Keep these files in the same project folder:
 ``` text
 pure-cleaning/
 ├── index.html       # Public website and enquiry form
-├── admin.html       # Admin dashboard
+├── admin.html       # Admin dashboard (login protected)
+├── server.js        # Node server: serves pages + admin login
+├── .env             # Admin email/password (not committed)
+├── .env.example     # Template for .env
+├── package.json
 └── README.md        # Project documentation
 ```
 
@@ -47,20 +51,36 @@ pure-cleaning/
 -   A modern browser such as Chrome, Edge or Firefox.
 -   Visual Studio Code or another code editor.
 -   Internet connection for Google Fonts and Unsplash images.
--   No Node.js packages or build tools are required for this HTML
-    version.
+-   Node.js 20.12 or newer. No npm packages need to be installed.
 
 ## Run locally
 
-1.  Open the project folder in Visual Studio Code.
-2.  Make sure `index.html` and `admin.html` are in the same folder.
-3.  Open `index.html` in a browser, or use the VS Code **Live Server**
-    extension.
-4.  Open `admin.html` using the same local server and browser profile.
+1.  Copy `.env.example` to `.env` and set the admin login:
 
-Example Live Server addresses (your port may differ): - Public website:
-`http://127.0.0.1:5500/index.html` - Admin dashboard:
-`http://127.0.0.1:5500/admin.html`
+    ``` text
+    ADMIN_EMAIL=you@example.com
+    ADMIN_PASSWORD=your-password
+    PORT=3000
+    ```
+
+2.  Start the server from the project folder:
+
+    ``` bash
+    npm start
+    ```
+
+3.  Open the site at `http://localhost:3000/` and the dashboard at
+    `http://localhost:3000/admin.html`. The dashboard shows a login
+    popup until the email and password from `.env` are entered.
+
+The login is checked on the server. The password never goes into the
+HTML. A successful login sets an HttpOnly session cookie that lasts 8
+hours, or until **Log out** is clicked. After 10 failed attempts from
+one address, login is blocked for 15 minutes. Restarting the server
+logs everyone out.
+
+Live Server and opening the files directly will not work for the admin
+page, because the login needs `server.js`.
 
 ## Configure business details
 
@@ -120,8 +140,9 @@ system.
 -   Browser storage can be cleared, and locally stored data can be lost.
 -   Visitor and page-view counts are browser-local demo measurements,
     not global website analytics.
--   `admin.html` has no administrator login or authentication. Anyone
-    who can access the page can open it.
+-   `admin.html` has a login popup backed by `server.js`. Booking data
+    still lives in browser `localStorage`, so the login controls access
+    to the dashboard screen, not to the stored data itself.
 -   Do not publish this dashboard with real customer information or
     treat it as a secure customer-management system.
 

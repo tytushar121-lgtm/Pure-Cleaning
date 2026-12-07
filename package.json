@@ -1,0 +1,13 @@
+{
+  "name": "pure-cleaning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pure Cleaning website with a login-protected admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
